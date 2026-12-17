@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07150f">
+  <meta name="description" content="Brasileirão FC 2026 — escolha seu clube e desafie um amigo.">
+  <title>Brasileirão FC 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <nav class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">B</span><span>BRASILEIRÃO <b>FC</b><small>EDIÇÃO 2026</small></span></a>
+      <div class="top-tag"><i></i> FUTEBOL • AMIGOS • COMPETIÇÃO</div>
+    </nav>
+
+    <section id="lobby" class="screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="kicker"><span></span> A SUA PARTIDA COMEÇA AQUI</div>
+          <h1>O BRASIL<br><em>É O SEU</em> CAMPO.</h1>
+          <p>Escolha seu clube, convide seu amigo e prepare-se para o clássico.</p>
+          <div class="hero-meta"><span>⚽ 20 CLUBES</span><span>⌁ MULTIPLAYER ONLINE</span><span>▣ JOGUE NO CELULAR</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="stadium-glow"></div><div class="ball">⚽</div>
+          <div class="hero-word">BRASIL</div>
+          <div class="hero-year">2026</div>
+        </div>
+      </div>
+
+      <section class="setup panel">
+        <div class="section-head"><div><div class="kicker">PRÉ-JOGO</div><h2>MONTE SUA PARTIDA</h2></div><div class="step">01 <span>/ 03</span></div></div>
+        <div class="setup-grid">
+          <label class="field"><span>SEU NOME</span><input id="name" maxlength="18" placeholder="Como devemos te chamar?"></label>
+          <label class="field"><span>CÓDIGO DA SALA</span><input id="room" maxlength="8" value="FLAFLU" placeholder="Ex.: FLAFLU"></label>
+        </div>
+        <div class="club-heading"><div><div class="kicker">SELEÇÃO DE CLUBE</div><h3>QUAL É O SEU TIME?</h3></div><div id="selected-label" class="selected-label">FLUMINENSE SELECIONADO</div></div>
+        <div id="clubs" class="clubs"></div>
+        <div class="lobby-bottom">
+          <p id="status" class="status" aria-live="polite">Selecione seu clube e entre na sala. Seu amigo deve usar o mesmo código.</p>
+          <div class="buttons"><button id="copy" class="btn btn-ghost">COPIAR CONVITE ↗</button><button id="join" class="btn btn-primary">ENTRAR NA PARTIDA <span>→</span></button></div>
+        </div>
+      </section>
+      <footer><span>BRASILEIRÃO FC 2026</span><span>PROTÓTIPO EM DESENVOLVIMENTO</span></footer>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div class="match-top"><button id="back" class="back">← MENU</button><div class="live"><i></i> SALA <b id="room-display">FLAFLU</b></div></div>
+      <div class="scoreboard panel">
+        <div class="team-score"><small>MANDANTE</small><strong id="home">FLU</strong></div>
+        <div class="score-center"><div class="score" id="score">0 <span>—</span> 0</div><small>AMISTOSO ONLINE</small></div>
+        <div class="team-score away"><small>VISITANTE</small><strong id="away">FLA</strong></div>
+      </div>
+      <div class="pitch-panel panel"><div class="pitch-label"><span>CAMPO DE JOGO</span><span>90' • PARTIDA AMISTOSA</span></div><div class="pitch-wrap"><canvas id="pitch" width="900" height="560" aria-label="Campo de futebol"></canvas></div></div>
+      <div class="game-lower">
+        <div class="player-info panel"><div class="avatar">⚽</div><div><small>VOCÊ</small><strong id="you">Jogador</strong><span id="opponent">Aguardando adversário…</span></div></div>
+        <div class="controls panel">
+          <div class="control-label">CONTROLES</div>
+          <div class="control-row"><div class="direction"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div>
+            <div class="actions"><button id="pass" class="btn btn-ghost">PASSE</button><button id="shoot" class="btn btn-primary">CHUTE</button><button id="switch" class="btn btn-ghost">TROCAR</button></div>
+          </div>
+          <button id="start" class="btn btn-start">COMEÇAR PARTIDA</button>
+        </div>
+      </div>
+      <p id="gameStatus" class="status game-status">Compartilhe o link e o código da sala com seu adversário.</p>
+      <footer><span>BRASILEIRÃO FC 2026</span><span>PROTÓTIPO EM DESENVOLVIMENTO</span></footer>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="/game.js"></script>
+</body>
+</html>
